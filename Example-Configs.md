@@ -1,6 +1,4 @@
-# Example Configurations
-
-## [@noib3](https://github.com/noib3/dotfiles)'s config
+# [@noib3](https://github.com/noib3/dotfiles)'s config
 
 ![userconfig-noib3](https://user-images.githubusercontent.com/38540736/226447816-c696153f-ccee-4e4a-8b6a-55e53ee737f8.png)
 
