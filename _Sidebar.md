@@ -4,7 +4,7 @@
 
 * [Component\<Cx\>](https://example.com)
 * [Buffer](https://github.com/willothy/nvim-cokeline/wiki/Buffer)
-* [TabPage](https://example.com)
+* [TabPage](https://github.com/willothy/nvim-cokeline/wiki/TabPage)
 * [Window](https://example.com)
 * [History](https://example.com)
 
