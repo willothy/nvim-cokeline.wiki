@@ -5,6 +5,29 @@ single parameter. This is useful as it allows users to set the values of
 components dynamically based on the buffer that component is being rendered
 for.
 
+```lua
+Buffer = {
+  index = integer,
+  number = integer,
+  type = string,
+  is_focused = boolean,
+  is_modified = boolean,
+  is_readonly = boolean,
+  path = string,
+  unique_prefix = string,
+  filename = string,
+  filetype = string,
+  pick_letter = char,
+  devicon = { icon = string, color = string },
+  diagnostics = {
+    errors = integer,
+    warnings = integer,
+    infos = integer,
+    hints = integer
+  }
+}
+```
+
 ## Properties
 
 ### index: integer
