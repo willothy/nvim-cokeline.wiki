@@ -2,10 +2,10 @@
 
 ## Objects
 
-* [Component](https://github.com/willothy/nvim-cokeline/wiki/Component-Cx-)
+* [Component\<Cx\>](https://github.com/willothy/nvim-cokeline/wiki/Component)
 * [Buffer](https://github.com/willothy/nvim-cokeline/wiki/Buffer)
 * [TabPage](https://github.com/willothy/nvim-cokeline/wiki/TabPage)
-* [Window](https://github.com/willothy/nvim-cokeline/wiki)
+* [Window](https://github.com/willothy/nvim-cokeline/wiki/Window)
 * [History](https://github.com/willothy/nvim-cokeline/wiki/History)
 
 ## Functions
