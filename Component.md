@@ -4,8 +4,6 @@ You can configure what each buffer in your bufferline will be composed of by pas
 
 Components have the following structure:
 
-Depending on the location of the component Cx is a Buffer or TabPage object, or in the case of `rhs` components, just a table with an `is_hovered property`.
-
 ```lua
 Component = {
   text = string | function(Cx) -> string,
@@ -30,6 +28,8 @@ Component = {
   },
 }
 ```
+
+Depending on the location of the component Cx is a Buffer or TabPage object, or in the case of `rhs` components, just a table with an `is_hovered property`.
 
 For example, let's imagine we want to construct a very minimal bufferline where the only things we're displaying for each buffer are its index, its filename and a close button.
 
