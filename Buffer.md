@@ -1,9 +1,11 @@
+# Buffer
+
 Some of the configuration options can be functions that take a `Buffer` as a
 single parameter. This is useful as it allows users to set the values of
 components dynamically based on the buffer that component is being rendered
 for.
 
-The `Buffer` type is just a Lua table with the following keys:
+## Properties
 
 ```lua
 Buffer = {
@@ -76,7 +78,7 @@ Buffer = {
 }
 ```
 
-It also has methods that can be used in component event handlers:
+## Methods
 
 ```lua
 ---@param self Buffer
