@@ -3,7 +3,7 @@
 ## Objects
 
 * [Component\<Cx\>](https://example.com)
-* [Buffer](https://example.com)
+* [Buffer](https://github.com/willothy/nvim-cokeline/wiki/Buffer)
 * [TabPage](https://example.com)
 * [Window](https://example.com)
 * [History](https://example.com)
