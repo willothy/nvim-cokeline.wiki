@@ -2,11 +2,11 @@
 
 ## Objects
 
-* [`Component`](https://example.com)
-* [`Buffer`](https://example.com)
-* [`TabPage`](https://example.com)
-* [`Window`](https://example.com)
-* [`History`](https://example.com)
+* [Component](https://example.com)
+* [Buffer](https://example.com)
+* [TabPage](https://example.com)
+* [Window](https://example.com)
+* [History](https://example.com)
 
 ## Functions
 
