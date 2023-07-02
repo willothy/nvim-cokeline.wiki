@@ -2,7 +2,7 @@
 
 The History keeps track of the buffers you access using a ringbuffer, and provides an API for accessing Buffer objects from the history.
 
-You can access the history using require("cokeline.history"), or through the global _G.cokeline.history.
+You can access the history using `require("cokeline.history")`, or through the global `_G.cokeline.history`.
 
 The History object provides these methods:
 
