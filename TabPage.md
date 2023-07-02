@@ -5,6 +5,17 @@ single parameter. This is useful as it allows users to set the values of
 components dynamically based on the buffer that component is being rendered
 for.
 
+```lua
+TabPage = {
+  number = integer,
+  windows = Window[],
+  focused = Window,
+  is_active = boolean,
+  is_first = boolean,
+  is_last = boolean
+}
+```
+
 ## Properties
 
 ### number: integer
