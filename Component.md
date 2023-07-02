@@ -1,6 +1,33 @@
 # Component<Cx>
 
-Your tabline is made of of components. Each component is a lua table with the following structure.
+You can configure what each buffer in your bufferline will be composed of by passing a list of components to the setup function.
+
+For example, let's imagine we want to construct a very minimal bufferline where the only things we're displaying for each buffer are its index, its filename and a close button.
+
+Then in our setup function we'd have:
+
+require('cokeline').setup({
+  -- ...
+
+  components = {
+    {
+      text = function(buffer) return ' ' .. buffer.index end,
+    },
+    {
+      text = function(buffer) return ' ' .. buffer.filename .. ' ' end,
+    },
+    {
+      text = '',
+      delete_buffer_on_left_click = true,
+    },
+    {
+      text = ' ',
+    }
+  }
+}
+in this case every buffer would be composed of four components: the first displaying a space followed by the buffer index, the second one the filename padded by a space on each side, then a close button that allows us to :bdelete the buffer by left-clicking on it, and finally an extra space.
+
+This way of dividing each buffer into distinct components, combined with the ability to define every component's text and color depending on some property of the buffer we're rendering, allows for great customizability.
 
 Depending on the location of the component Cx is a Buffer or TabPage object, or in the case of `rhs` components, just a table with an `is_hovered property`.
 
