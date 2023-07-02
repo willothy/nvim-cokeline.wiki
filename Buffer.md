@@ -7,76 +7,80 @@ for.
 
 ## Properties
 
-```lua
-Buffer = {
-  -- The buffer's order in the bufferline (1 for the first buffer, 2 for the
-  -- second one, etc.).
-  index = int,
+### index: integer
 
-  -- The buffer's internal number as reported by `:ls`.
-  number = int,
+The buffer's order in the bufferline (1 for the first buffer, 2 for the second one, etc.).
 
-  is_focused = true | false,
+### number: integer
 
-  is_modified = true | false,
+The buffer's internal number as reported by `:ls`
 
-  is_readonly = true | false,
+### is_focused: boolean
 
-  -- The buffer is the first visible buffer in the tab bar
-  is_first    = true | false,
+Whether the buffer is currently focused
 
-  -- The buffer is the last visible buffer in the tab bar
-  is_last     = true | false,
+### is_modified: boolean
 
-  -- The mouse is hovering over the buffer
-  -- This is a special variable in that it will only be true for the hovered *component*
-  -- on render. This is to allow components to respond to hover events individually without managing
-  -- component state.
-  -- If you just need the hovered bufnr, you can use `require('cokeline.hover').hovered().bufnr`
-  is_hovered  = true | false
+### is_readonly: boolean
 
-  -- The buffer's type as reported by `:echo &buftype`.
-  type = 'string',
+### is_first: boolean
 
-  -- The buffer's filetype as reported by `:echo &filetype`.
-  filetype = 'string',
+The buffer is the first visible buffer in the tab bar.
 
-  -- The buffer's full path.
-  path = 'string',
+### is_last: boolean
 
-  -- The buffer's filename.
-  filename = 'string',
+The buffer is the last visible buffer in the tab bar.
 
-  -- A unique prefix used to distinguish buffers with the same filename
-  -- stored in different directories. For example, if we have two files
-  -- `bar/foo.md` and `baz/foo.md`, then the first will have `bar/` as its
-  -- unique prefix and the second one will have `baz/`.
-  unique_prefix = 'string',
+### is_hovered: boolean
 
-  -- The letter that is displayed when picking a buffer to either focus or
-  -- close it.
-  pick_letter = 'char',
+The mouse is hovering over the buffer
+This is a special variable in that it will only be true for the hovered *component* on render. This is to allow components to respond to hover events individually without managing component state. If you just need the hovered bufnr, you can use `require('cokeline.hover').hovered().bufnr`.
 
-  -- This needs the `kyazdani42/nvim-web-devicons` plugin to be installed.
-  devicon = {
-    -- An icon representing the buffer's filetype.
-    icon = 'string',
+### type: string
 
-    -- The colors of the devicon in hexadecimal format (useful to be passed
-    -- to a component's `fg` field (see the `Components` section).
-    color = '#rrggbb',
-  },
+The buffer's type as reported by `:echo &buftype`.
 
-  -- The values in this table are the ones reported by Neovim's built in
-  -- LSP interface.
-  diagnostics = {
-    errors = int,
-    warnings = int,
-    infos = int,
-    hints = int,
-  },
-}
-```
+### filetype: string
+
+The buffer's filetype as reported by `:echo &filetype`.
+
+### path: string
+
+The buffer's full path
+
+### filename: string
+
+The buffer's filename
+
+### unique_prefix: string
+
+A unique prefix used to distinguish buffers with the same filename stored in different directories. For example, if we have two files `bar/foo.md` and `baz/foo.md`, then the first will have `bar/` as its unique prefix and the second one will have `baz/`.
+
+### pick_letter: char
+
+The letter that is displayed when picking a buffer to either focus or close it.
+
+### devicon
+
+This needs the `kyazdani42/nvim-web-devicons` plugin to be installed.
+The color is in hex format.
+
+#### devicon.icon: string
+
+An icon representing the buffer's filetype.
+
+#### devicon.color = '#rrggbb',
+
+The colors of the devicon in hexadecimal format (useful to be passed to a component's `fg` field (see the `Components` section).
+
+### diagnostics
+
+* diagnostics.errors: integer
+* diagnostics.warnings: integer
+* diagnostics.infos: integer
+* diagnostics.hints: integer
+
+The values in this table are the ones reported by Neovim's built in LSP interface. 
 
 ## Methods
 
