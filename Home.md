@@ -23,10 +23,10 @@ Now whenever we precede `Tab` with a count, we will go directly to that buffer. 
 
 ### Rounded corners
 
+![userconfig-noib3](https://user-images.githubusercontent.com/38540736/226447796-12200cca-9dec-4145-8f4a-d271512bdf8c.png)
+
 <details>
 <summary>This config shows how you configure buffers w/ rounded corners.</summary>
-
-![userconfig-noib3](https://user-images.githubusercontent.com/38540736/226447796-12200cca-9dec-4145-8f4a-d271512bdf8c.png)
 
 ```lua
 local get_hex = require('cokeline/utils').get_hex
