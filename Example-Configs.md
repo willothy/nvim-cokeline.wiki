@@ -1,4 +1,6 @@
-# [@noib3](https://github.com/noib3/dotfiles)'s config
+# Example configs
+
+### author: [@noib3](https://github.com/noib3/)
 
 ![userconfig-noib3](https://user-images.githubusercontent.com/38540736/226447816-c696153f-ccee-4e4a-8b6a-55e53ee737f8.png)
 
@@ -147,7 +149,7 @@ require('cokeline').setup({
 
 </details>
 
-# Powerline-like config by @jqhr:
+### author: [@jqhr](https://github.com/jqhr/)
 
 ![userconfig-jqhr](https://user-images.githubusercontent.com/23305067/167068447-4235b889-510d-41f5-9ee0-f3490ae129dc.gif)
 
@@ -255,4 +257,429 @@ require('cokeline').setup({
 
 ```
 
-</summary>
+</details>
+
+
+
+
+![userconfig-noib3](https://user-images.githubusercontent.com/38540736/226447811-c35d930a-94d4-4715-889b-2b2e2fafe4bd.png)
+
+### author: [@olimorris](https://github.com/olimorris/dotfiles)
+
+<details>
+<summary>Click to see configuration</summary>
+
+```lua
+local M = {}
+
+function M.setup()
+  local present, cokeline = pcall(require, "cokeline")
+  if not present then
+    return
+  end
+
+  local colors = require("colors").get()
+
+  cokeline.setup({
+
+    show_if_buffers_are_at_least = 2,
+
+    mappings = {
+      cycle_prev_next = true,
+    },
+
+    default_hl = {
+      fg = function(buffer)
+        return buffer.is_focused and colors.purple or colors.gray
+      end,
+      bg = "NONE",
+      style = function(buffer)
+        return buffer.is_focused and "bold" or nil
+      end,
+    },
+
+    components = {
+      {
+        text = function(buffer)
+          return buffer.index ~= 1 and "  "
+        end,
+      },
+      {
+        text = function(buffer)
+          return buffer.index .. ": "
+        end,
+        style = function(buffer)
+          return buffer.is_focused and "bold" or nil
+        end,
+      },
+      {
+        text = function(buffer)
+          return buffer.unique_prefix
+        end,
+        fg = function(buffer)
+          return buffer.is_focused and colors.purple or colors.gray
+        end,
+        style = "italic",
+      },
+      {
+        text = function(buffer)
+          return buffer.filename .. " "
+        end,
+        style = function(buffer)
+          return buffer.is_focused and "bold" or nil
+        end,
+      },
+      {
+        text = function(buffer)
+          return buffer.is_modified and " ●"
+        end,
+        fg = function(buffer)
+          return buffer.is_focused and colors.red
+        end,
+      },
+      {
+        text = "  ",
+      },
+    },
+  })
+end
+
+return M
+```
+
+</details>
+
+![userconfig-olimorris](https://user-images.githubusercontent.com/38540736/226447827-e2dc7705-b255-4108-9b1a-037adb64c71c.gif)
+
+### author: [@alex-popov-tech](https://github.com/alex-popov-tech/.dotfiles)
+
+<details>
+<summary>Click to see configuration</summary>
+
+```lua
+return function()
+    local get_hex = require("cokeline/utils").get_hex
+    local space = {text = " "}
+    require("cokeline").setup(
+        {
+            mappings = {
+              cycle_prev_next = true,
+            },
+            default_hl = {
+              fg = function(buffer)
+                return
+                  buffer.is_focused and nil or get_hex("Comment", "fg")
+              end,
+              bg = "none",
+            },
+            components = {
+                space,
+                {
+                    text = function(buffer)
+                        return buffer.devicon.icon
+                    end,
+                    fg = function(buffer)
+                        return buffer.devicon.color
+                    end
+                },
+                {
+                    text = function(buffer)
+                        return buffer.filename
+                    end,
+                    fg = function(buffer)
+                        if buffer.is_focused then
+                            return "#78dce8"
+                        end
+                        if buffer.is_modified then
+                            return "#e5c463"
+                        end
+                        if buffer.lsp.errors ~= 0 then
+                            return "#fc5d7c"
+                        end
+                    end,
+                    style = function(buffer)
+                        if buffer.is_focused then
+                            return "underline"
+                        end
+                        return nil
+                    end
+                },
+                {
+                    text = function(buffer)
+                        if buffer.is_readonly then
+                            return " 🔒"
+                        end
+                        return ""
+                    end
+                },
+                space
+            }
+        }
+    )
+end
+```
+
+</details>
+
+![userconfig-alex-popov-tech](https://user-images.githubusercontent.com/38540736/226447825-7f314e18-472e-4148-982b-d569b1743a9b.png)
+
+### author: [@danielnieto](https://github.com/danielnieto)
+
+<details>
+<summary>This configuration shows Powerline styled tabline, and the basic stuff: just the devicons and the filename with unique prefixes. It also shows the pick buffer character.</summary>
+
+```lua
+local is_picking_focus = require("cokeline/mappings").is_picking_focus
+local is_picking_close = require("cokeline/mappings").is_picking_close
+local get_hex = require("cokeline/utils").get_hex
+
+local red = vim.g.terminal_color_1
+local yellow = vim.g.terminal_color_4
+local space = {text = " "}
+local dark = get_hex("Normal", "bg")
+local text = get_hex("Comment", "fg")
+local grey = get_hex("ColorColumn", "bg")
+local light = get_hex("Comment", "fg")
+local high = "#a6d120"
+
+require("cokeline").setup(
+    {
+        default_hl = {
+            fg = function(buffer)
+                if buffer.is_focused then
+                    return dark
+                end
+                return text
+            end,
+            bg = function(buffer)
+                if buffer.is_focused then
+                    return high
+                end
+                return grey
+            end
+        },
+        components = {
+            {
+                text = function(buffer)
+                    if buffer.index ~= 1 then
+                        return ""
+                    end
+                    return ""
+                end,
+                bg = function(buffer)
+                    if buffer.is_focused then
+                        return high
+                    end
+                    return grey
+                end,
+                fg = dark
+            },
+            space,
+            {
+                text = function(buffer)
+                    if is_picking_focus() or is_picking_close() then
+                        return buffer.pick_letter .. " "
+                    end
+
+                    return buffer.devicon.icon
+                end,
+                fg = function(buffer)
+                    if is_picking_focus() then
+                        return yellow
+                    end
+                    if is_picking_close() then
+                        return red
+                    end
+
+                    if buffer.is_focused then
+                        return dark
+                    else
+                        return light
+                    end
+                end,
+                style = function(_)
+                    return (is_picking_focus() or is_picking_close()) and "italic,bold" or nil
+                end
+            },
+            {
+                text = function(buffer)
+                    return buffer.unique_prefix .. buffer.filename .. "⠀"
+                end,
+                style = function(buffer)
+                    return buffer.is_focused and "bold" or nil
+                end
+            },
+            {
+                text = "",
+                fg = function(buffer)
+                    if buffer.is_focused then
+                        return high
+                    end
+                    return grey
+                end,
+                bg = dark
+            }
+        }
+    }
+)
+```
+
+</details>
+
+![cokeline-danielnieto89](https://user-images.githubusercontent.com/2120107/171753414-9d81c866-7f99-48f8-b6ff-0c28e8883aaa.gif)
+
+### author: [@miversen33](https://github.com/miversen33)
+
+<details>
+<summary>This configuration shows the `is_first` and `is_last` buffer options and how to create a cokeline with different components based on if the
+component is the first, last, or neither Additionally, this config has some integration with the lsp.</summary>
+
+```lua
+local get_hex = require("cokeline.utils").get_hex
+local active_bg_color = '#931E9E'
+local inactive_bg_color = get_hex('Normal', 'bg')
+local bg_color = get_hex('ColorColumn', 'bg')
+require('cokeline').setup({
+      show_if_buffers_are_at_least = 1,
+      mappings = {
+          cycle_prev_next = true
+      },
+      default_hl = {
+        bg = function(buffer)
+          if buffer.is_focused then
+            return active_bg_color
+          end
+        end,
+      },
+      components = {
+          {
+            text = function(buffer)
+              local _text = ''
+              if buffer.index > 1 then _text = ' ' end
+              if buffer.is_focused or buffer.is_first then
+                _text = _text .. ''
+              end
+              return _text
+            end,
+            fg = function(buffer)
+              if buffer.is_focused then
+                return active_bg_color
+              elseif buffer.is_first then
+                return inactive_bg_color
+              end
+            end,
+            bg = function(buffer)
+              if buffer.is_focused then
+                if buffer.is_first then
+                  return bg_color
+                else
+                  return inactive_bg_color
+                end
+              elseif buffer.is_first then
+                  return bg_color
+              end
+            end
+          },
+          {
+              text = function(buffer)
+                  local status = ''
+                  if buffer.is_readonly then
+                      status = '➖'
+                  elseif buffer.is_modified then
+                      status = ''
+                  end
+                  return status
+              end,
+          },
+          {
+              text = function(buffer)
+                  return " " .. buffer.devicon.icon
+              end,
+              fg = function(buffer)
+                if buffer.is_focused then
+                  return buffer.devicon.color
+                end
+              end
+          },
+          {
+              text = function(buffer)
+                return buffer.unique_prefix .. buffer.filename
+              end,
+              fg = function(buffer)
+                  if(buffer.diagnostics.errors > 0) then
+                      return '#C95157'
+                  end
+              end,
+              style = function(buffer)
+                  local text_style = 'NONE'
+                  if buffer.is_focused then
+                      text_style = 'bold'
+                  end
+                  if buffer.diagnostics.errors > 0 then
+                      if text_style ~= 'NONE' then
+                          text_style = text_style .. ',underline'
+                      else
+                          text_style = 'underline'
+                      end
+                  end
+                  return text_style
+              end
+          },
+          {
+              text = function(buffer)
+                  local errors = buffer.diagnostics.errors
+                  if(errors <= 9) then
+                      errors = ''
+                  else
+                      errors = "🙃"
+                  end
+                  return errors .. ' '
+              end,
+              fg = function(buffer)
+                if buffer.diagnostics.errors == 0 then
+                  return '#3DEB63'
+                elseif buffer.diagnostics.errors <= 9 then
+                  return '#DB121B'
+                end
+              end
+          },
+          {
+              text = '',
+              delete_buffer_on_left_click = true
+          },
+          {
+            text = function(buffer)
+              if buffer.is_focused or buffer.is_last then
+                return ''
+              else
+                return ' '
+              end
+            end,
+            fg = function(buffer)
+              if buffer.is_focused then
+                return active_bg_color
+              elseif buffer.is_last then
+                return inactive_bg_color
+              else
+                return bg_color
+              end
+            end,
+            bg = function(buffer)
+              if buffer.is_focused then
+                if buffer.is_last then
+                  return bg_color
+                else
+                  return inactive_bg_color
+                end
+              elseif buffer.is_last then
+                  return bg_color
+              end
+            end
+          }
+      },
+  })
+```
+
+</details>
+
+![cokeline-miversen33](https://user-images.githubusercontent.com/2640668/174489433-2faa0eea-4921-42ea-a877-1e143e44bc14.png)
