@@ -3,6 +3,34 @@ Welcome to the nvim-cokeline wiki!
 
 ## Configuration recipes
 
+### Harpoon-based sorting:
+
+This sorter pins harpoon-marked buffers to the left hand side of the tabline, while still allowing you to rearrange any others that are open.
+
+```lua
+local harpoon = require("harpoon.mark")
+local function marknum(bufnr)
+  local stat = harpoon.status(bufnr)
+  -- harpoon.mark.status() returns "M%d" where %d is the index
+  return tonumber(string.match(stat, "%d+"))
+end
+
+---@type a Buffer
+---@type b Buffer
+-- Use this in `config.buffers.new_buffers_position`
+local function sorter(a, b)
+  -- switch the a and b._valid_index to place non-harpoon buffers on the left
+  -- side of the tabline - this puts them on the right.
+  local ma = marknum(a)
+  local mb = marknum(b)
+  if ma == nil or mb == nil then
+    ma = a._valid_index
+    mb = b._valid_index
+  end
+  return ma < mb
+end
+```
+
 ### Focus mappings by @psmolak:
 
 <details>
