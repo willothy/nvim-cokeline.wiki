@@ -21,11 +21,15 @@ end
 local function sorter(a, b)
   -- switch the a and b._valid_index to place non-harpoon buffers on the left
   -- side of the tabline - this puts them on the right.
-  local ma = marknum(a)
-  local mb = marknum(b)
-  if ma == nil or mb == nil then
-    ma = a._valid_index
-    mb = b._valid_index
+  local ma = marknum(a) --b._valid_index
+  local mb = marknum(b) --a._valid_index
+  if ma and not mb then
+    return true
+  elseif mb and not ma then
+    return false
+  elseif ma == nil and mb == nil then
+    ma = a.index
+    mb = b.index
   end
   return ma < mb
 end
