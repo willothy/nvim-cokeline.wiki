@@ -8,30 +8,44 @@ Welcome to the nvim-cokeline wiki!
 This sorter pins harpoon-marked buffers to the left hand side of the tabline, while still allowing you to rearrange any others that are open. Any harpoon mark order changes will be reflected immediately in the tabline.
 
 ```lua
-local harpoon = require("harpoon.mark")
-local function marknum(bufnr)
-  local stat = harpoon.status(bufnr)
-  -- harpoon.mark.status() returns "M%d" where %d is the index
-  return tonumber(string.match(stat, "%d+"))
-end
+--- In your opts table, set `buffers.new_buffers_position = harpoon_sorter()`
+local function harpoon_sorter()
+  local harpoon = require("harpoon.mark")
+  local cache = {}
 
----@type a Buffer
----@type b Buffer
--- Use this in `config.buffers.new_buffers_position`
-local function sorter(a, b)
-  -- switch the a and b._valid_index to place non-harpoon buffers on the left
-  -- side of the tabline - this puts them on the right.
-  local ma = marknum(a) --b._valid_index
-  local mb = marknum(b) --a._valid_index
-  if ma and not mb then
-    return true
-  elseif mb and not ma then
-    return false
-  elseif ma == nil and mb == nil then
-    ma = a.index
-    mb = b.index
+  local function marknum(buf, force)
+    local b = cache[buf.number]
+    if b == nil or force then
+      b = harpoon.get_index_of(buf.path)
+      cache[buf.number] = b
+    end
+    return b
   end
-  return ma < mb
+
+  harpoon.on("changed", function()
+    for _, buf in ipairs(require("cokeline.buffers").get_visible()) do
+      cache[buf.number] = marknum(buf, true)
+    end
+  end)
+
+  ---@type a Buffer
+  ---@type b Buffer
+  -- Use this in `config.buffers.new_buffers_position`
+  return function(a, b)
+    -- switch the a and b._valid_index to place non-harpoon buffers on the left
+    -- side of the tabline - this puts them on the right.
+    local ma = marknum(a) --b._valid_index
+    local mb = marknum(b) --a._valid_index
+    if ma and not mb then
+      return true
+    elseif mb and not ma then
+      return false
+    elseif ma == nil and mb == nil then
+      ma = a.index
+      mb = b.index
+    end
+    return ma < mb
+  end
 end
 ```
 
