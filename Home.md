@@ -41,8 +41,8 @@ local function harpoon_sorter()
     elseif ma == nil and mb == nil then
       -- switch the a and b.index to place non-harpoon buffers on the left
       -- side of the tabline - this puts them on the right.
-      ma = a.index
-      mb = b.index
+      ma = a._valid_index
+      mb = b._valid_index
     end
     return ma < mb
   end
