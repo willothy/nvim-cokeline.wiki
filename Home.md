@@ -7,31 +7,53 @@ Welcome to the nvim-cokeline wiki!
 
 This sorter pins harpoon-marked buffers to the left hand side of the tabline, while still allowing you to rearrange any others that are open. Any harpoon mark order changes will be reflected immediately in the tabline.
 
+> [!NOTE]
+> This sorter only work with Harpoon v2
+
 ```lua
---- In your opts table, set `buffers.new_buffers_position = harpoon_sorter()`
 local function harpoon_sorter()
-  local harpoon = require("harpoon.mark")
   local cache = {}
+  local setup = false
 
   local function marknum(buf, force)
+    local harpoon = require("harpoon")
     local b = cache[buf.number]
     if b == nil or force then
-      b = harpoon.get_index_of(buf.path)
-      cache[buf.number] = b
+      local path =
+        require("plenary.path"):new(buf.path):make_relative(vim.uv.cwd())
+      for i, mark in ipairs(harpoon:list("files"):display()) do
+        if mark == path then
+          b = i
+          cache[buf.number] = b
+          break
+        end
+      end
     end
     return b
   end
 
-  harpoon.on("changed", function()
-    for _, buf in ipairs(require("cokeline.buffers").get_visible()) do
-      cache[buf.number] = marknum(buf, true)
-    end
-  end)
-
-  ---@type a Buffer
-  ---@type b Buffer
   -- Use this in `config.buffers.new_buffers_position`
   return function(a, b)
+    -- Only run this if harpoon is loaded, otherwise just use the default sorting.
+    -- This could be used to only run if a user has harpoon installed, but
+    -- I'm mainly using it to avoid loading harpoon on UiEnter.
+    local has_harpoon = package.loaded["harpoon"] ~= nil
+    if not has_harpoon then
+      ---@diagnostic disable-next-line: undefined-field
+      return a._valid_index < b._valid_index
+    elseif not setup then
+      local refresh = function()
+        cache = {}
+      end
+      require("harpoon"):extend({
+        ADD = refresh,
+        REMOVE = refresh,
+        REORDER = refresh,
+      })
+      setup = true
+    end
+    -- switch the a and b._valid_index to place non-harpoon buffers on the left
+    -- side of the tabline - this puts them on the right.
     local ma = marknum(a)
     local mb = marknum(b)
     if ma and not mb then
@@ -39,8 +61,6 @@ local function harpoon_sorter()
     elseif mb and not ma then
       return false
     elseif ma == nil and mb == nil then
-      -- switch the a and b.index to place non-harpoon buffers on the left
-      -- side of the tabline - this puts them on the right.
       ma = a._valid_index
       mb = b._valid_index
     end
