@@ -21,7 +21,7 @@ local function harpoon_sorter()
     if b == nil or force then
       local path =
         require("plenary.path"):new(buf.path):make_relative(vim.uv.cwd())
-      for i, mark in ipairs(harpoon:list("files"):display()) do
+      for i, mark in ipairs(harpoon:list():display()) do
         if mark == path then
           b = i
           cache[buf.number] = b
