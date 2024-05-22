@@ -77,14 +77,14 @@ end
 <summary>From <a href="https://github.com/willothy/nvim-cokeline/issues/59">#59</a></summary>
 
 Instead of setting up new keybinding for each buffer number separately in a loop, we could use `count` variable like so:
- 
+
  ```lua
  vim.keymap.set('n', '<tab>', function()
    return ('<Plug>(cokeline-focus-%s)'):format(vim.v.count > 0 and vim.v.count or 'next')
  end, { silent = true, expr = true })
  ```
- 
-Now whenever we precede `Tab` with a count, we will go directly to that buffer. Otherwise the `Tab` will just move to the next buffer in a list. 
+
+Now whenever we precede `Tab` with a count, we will go directly to that buffer. Otherwise the `Tab` will just move to the next buffer in a list.
 
 </details>
 
@@ -96,28 +96,29 @@ Now whenever we precede `Tab` with a count, we will go directly to that buffer. 
 <summary>This config shows how you configure buffers w/ rounded corners.</summary>
 
 ```lua
-local get_hex = require('cokeline/utils').get_hex
+local hlgroups = require('cokeline.hlgroups')
+local hl_attr = hlgroups.get_hl_attr
 
 require('cokeline').setup({
   default_hl = {
     fg = function(buffer)
       return
         buffer.is_focused
-        and get_hex('Normal', 'fg')
-         or get_hex('Comment', 'fg')
+        and hl_attr('Normal', 'fg')
+         or hl_attr('Comment', 'fg')
     end,
-    bg = get_hex('ColorColumn', 'bg'),
+    bg = hl_attr('ColorColumn', 'bg'),
   },
 
   components = {
     {
       text = ' ',
-      bg = get_hex('Normal', 'bg'),
+      bg = hl_attr('Normal', 'bg'),
     },
     {
       text = '',
-      fg = get_hex('ColorColumn', 'bg'),
-      bg = get_hex('Normal', 'bg'),
+      fg = hl_attr('ColorColumn', 'bg'),
+      bg = hl_attr('Normal', 'bg'),
     },
     {
       text = function(buffer)
@@ -142,8 +143,8 @@ require('cokeline').setup({
     },
     {
       text = '',
-      fg = get_hex('ColorColumn', 'bg'),
-      bg = get_hex('Normal', 'bg'),
+      fg = hl_attr('ColorColumn', 'bg'),
+      bg = hl_attr('Normal', 'bg'),
     },
   },
 })
@@ -161,24 +162,24 @@ short and cutting it off if it's too long.
 </summary>
 
 ```lua
-local get_hex = require('cokeline/utils').get_hex
-local mappings = require('cokeline/mappings')
+local hl_attr = require('cokeline.hlgroups').get_hl_attr
+local mappings = require('cokeline.mappings')
 
 local str_rep = string.rep
 
 local green = vim.g.terminal_color_2
 local yellow = vim.g.terminal_color_3
 
-local comments_fg = get_hex('Comment', 'fg')
-local errors_fg = get_hex('DiagnosticError', 'fg')
-local warnings_fg = get_hex('DiagnosticWarn', 'fg')
+local comments_fg = hl_attr('Comment', 'fg')
+local errors_fg = hl_attr('DiagnosticError', 'fg')
+local warnings_fg = hl_attr('DiagnosticWarn', 'fg')
 
 local min_buffer_width = 23
 
 local components = {
   separator = {
     text = ' ',
-    bg = get_hex('Normal', 'bg'),
+    bg = hl_attr('Normal', 'bg'),
     truncation = { priority = 1 },
   },
 
@@ -189,15 +190,15 @@ local components = {
 
   left_half_circle = {
     text = '',
-    fg = get_hex('ColorColumn', 'bg'),
-    bg = get_hex('Normal', 'bg'),
+    fg = hl_attr('ColorColumn', 'bg'),
+    bg = hl_attr('Normal', 'bg'),
     truncation = { priority = 1 },
   },
 
   right_half_circle = {
     text = '',
-    fg = get_hex('ColorColumn', 'bg'),
-    bg = get_hex('Normal', 'bg'),
+    fg = hl_attr('ColorColumn', 'bg'),
+    bg = hl_attr('Normal', 'bg'),
     truncation = { priority = 1 },
   },
 
@@ -315,10 +316,10 @@ require('cokeline').setup({
     fg = function(buffer)
       return
         buffer.is_focused
-        and get_hex('Normal', 'fg')
-         or get_hex('Comment', 'fg')
+        and hl_attr('Normal', 'fg')
+         or hl_attr('Comment', 'fg')
     end,
-    bg = get_hex('ColorColumn', 'bg'),
+    bg = hl_attr('ColorColumn', 'bg'),
   },
 
   sidebar = {
@@ -327,7 +328,7 @@ require('cokeline').setup({
       {
         text = '  NvimTree',
         fg = yellow,
-        bg = get_hex('NvimTreeNormal', 'bg'),
+        bg = hl_attr('NvimTreeNormal', 'bg'),
         style = 'bold',
       },
     }
