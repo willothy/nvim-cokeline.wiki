@@ -49,6 +49,7 @@ local function harpoon_sorter()
         ADD = refresh,
         REMOVE = refresh,
         REORDER = refresh,
+        LIST_CHANGE = refresh,
       })
       setup = true
     end
