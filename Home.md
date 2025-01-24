@@ -8,7 +8,7 @@ Welcome to the nvim-cokeline wiki!
 This sorter pins harpoon-marked buffers to the left hand side of the tabline, while still allowing you to rearrange any others that are open. Any harpoon mark order changes will be reflected immediately in the tabline.
 
 > [!NOTE]
-> This sorter only work with Harpoon v2
+> This sorter only work with Harpoon v2; It also may not be up to date. If you notice that it is broken or outdated, contributions are welcome :)
 
 ```lua
 local function harpoon_sorter()
